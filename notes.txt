@@ -1,0 +1,98 @@
+- [OK] repère SDL -> pour console, conversion dans le module gérant l'affichage 
+- séparer la gesiton des collisions avec le décor / les ennemis.
+- pour Level, Game -> faire des getters const et non const par ref !!!
+- pb update ennemies : semble bouger d'une case tous les deux tours mais pas quand ils rencontrent un obstacle.
+
+
+17/03
+
+- [OK]update timer 
+- [OK]update checkendCondition -> game status + display game / win / loose
+- [OK] update la fonction qui maj le score. 
+- rajouter une option permettant de quitter / de recommencer une partie après la victoire / défaite. 
+- [OK]testRegression Enemy
+- [OK] testRegression Entity
+
+
+18/03 
+
+    - [OK] testRegression Item
+    - [OK] testMovingPlatform
+    - Game::handleCollisions
+
+
+19/03 : 
+
+    - [OK] : ajout d'une fonctionnalité quitter dans le choix input
+    - [OK] : finalisation de la boucle principale : possibilité de quitter/recommencer une partie. 
+    - [OK]handleCollisions
+    - [OK]updateScore -> prendre en compte les ennemis
+    - [OK] à faire : reset de game quand perte de vie. 
+
+20/03 : 
+    - [OK] testRegression Level
+    - [OK] testRegression Game
+    
+    
+WEEK END 21/03 :   
+    [OK] régler pb dans game update -> 1) le joueur ne peut pas sauter sur une plateforme au dessus de lui ou traverser un trou 
+    [OK] ennemi mette du temp sà change rde dir à la rencontre d'un obstacle
+    [OK] testRegression Game en fonction
+    [OK] break tuile dans update player.
+    [OK] updateItems
+    [OK] gestion des états de mario en fonction d'une collision avec un Item
+    [OK] gestion des collisions améliorées : ajout de deux attributs (invulnerable) (invulnerability Timer)  
+    [OK] rejouer -> sécuriser l'input. 
+    [OK] testRegression GameTextMode
+    [OK] refactorisation makefile
+    [OK] commenter 
+    [OK] deux prmeières classes SDL. 
+    [OK]test testRegression
+    [OK] helper pour la lecture de commande (utile pour test de regression car dépendant d'un cin et pas possible de faire une redirection de flux.
+
+
+
+22/03 : 
+    [OK] 1 ou 2 niveaux pour la démo
+    [OK] resize de la console dans GameTextMode
+    [OK]- testRegression Vec2 Rect
+    finir textureManager + commentaire + commencer GameGraphic 
+
+
+28/03 :
+    [OK] computeCameraX
+    [OK] ajout d'un attribut dans Player pour gérer la transition des sprites en mode Graphique + update + mutateurs !!!! MAJ LE TEST REGRESSION !!!!
+    [OK] ajout d'un attriut float getDeltaSinceLastMovingStateUpdate() const; void updateDeltaSinceLastMovingStateUpdate(const float dt); isMovingHorizontally
+    [OK] renderPlayer 
+    [OK] renderMap -> à faire, optimiser : n'afficher les blocs que s'ils sont proches de mario
+    
+
+29/03 :
+    - optimiser renderMap
+    - continuer renderPlayer -> état du joueur + transition
+    [OK] mettre à jour la map avec de nouveaux blocs (platforme != sol)
+    [OK] affichage ennemies + ajout des attributs nécessaires pour gérer la transition des sprites -> ! il faut gérer le cas ou ils meurent ! 
+    [OK] ajout de la class emystery tile : sinon pas possible de gérer les états / transitions dans le rendu graphique + items qui en sortent. 
+    [OK] Ajout de la classe MysteryTile (Entity)
+
+
+
+
+30/03 
+
+    [OK] continuer renderPlayer -> état du joueur 
+    [OK] maj du bounce quand collision avec ennemis
+    [OK] ajout de toutes les sprites joueur (fire, tall) et mise en place d'une nomenclature unique
+    [OK] clignotement du joueur quand touché.
+    
+
+31/03 
+
+    - optimiser renderMap
+    - trouver un moyen de ne pas maj directement les objets depuis l'IHM -> à bouger dans Game.  -> POSER LA QUESTION AU PROF
+    - fireball 
+    - afficher le background
+    - position accroupie pour tall/fire mario
+    - déplacement du mushroom
+    - animation lors de activate Mystery
+    - faire une classe à part pour Coin ? 
